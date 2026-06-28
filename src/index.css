@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Fira Code", monospace;
+}
+
+/* Pause animation on hover */
+.group:hover .pause-on-hover {
+  animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Target Chrome autofill */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: #d1d5db !important; /* slate-300 */
+  transition: background-color 5000s ease-in-out 0s; /* prevent flash */
+}
+
+/* Optional: for Firefox */
+input:-moz-autofill,
+textarea:-moz-autofill {
+  box-shadow: 0 0 0px 1000px transparent inset !important;
+  -moz-text-fill-color: #d1d5db !important; /* slate-300 */
+}
+
+
+@theme {
+  /* 🎨 glitch animations */
+  --animate-glitch-shake: glitch-shake 20s infinite;
+  --animate-glitch-shake-slow: glitch-shake 15s infinite;
+  --animate-glitch-shake-fast: glitch-shake 10s infinite;
+  --animate-glitch-flash: glitch-flash 1s infinite;
+  --animate-float: float 20s ease-in-out infinite;
+
+  @keyframes glitch-shake {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    10% {
+      transform: translate(-5px, -3px);
+    }
+    20% {
+      transform: translate(5px, 3px);
+    }
+    30% {
+      transform: translate(-3px, 5px);
+    }
+    40% {
+      transform: translate(3px, -5px);
+    }
+    50% {
+      transform: translate(-5px, 3px);
+    }
+    60% {
+      transform: translate(5px, -3px);
+    }
+    70% {
+      transform: translate(-3px, -5px);
+    }
+    80% {
+      transform: translate(3px, 5px);
+    }
+    90% {
+      transform: translate(-2px, 2px);
+    }
+  }
+
+  @keyframes glitch-flash {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    25% {
+      opacity: 25;
+    }
+    50% {
+      opacity: 50;
+    }
+    75% {
+      opacity: 75;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
